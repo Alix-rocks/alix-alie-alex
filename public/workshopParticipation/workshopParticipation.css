@@ -5,6 +5,7 @@
   --orange-rgb: 255, 135, 4;
   --red: #d43c3b;
   --red-rgb: 212, 60, 59;
+  --red-light: #dd9190;
 }
 *{
   font-family: 'Nunito', sans-serif;
@@ -12,7 +13,7 @@
   user-select: none;
 }
 html{
-  font-size: 20px;
+  font-size: 18px;
 }
 body{
   color: var(--tx-color);
@@ -27,27 +28,26 @@ body{
   padding: 8px 8px 32px;
 }
 h1{
-  font-size: 1.5rem;
+  font-size: 1.666rem;
   font-weight: 700;
   color: var(--orange);
   text-align: center;
   margin-top: 0;
 }
 h2{
-  font-size: 1.2rem;
+  font-size: 1.333rem;
   font-weight: 400;
   color: var(--tx-color);
   text-align: center;
 }
 p{
   font-size: 1rem;
-  color: var(--red);
+  color: var(--red-light);
+  font-weight: 600;
   text-align: center;
-  margin: auto;
-  font-weight: 800;
 }
 input[type="text"]{
-  font-size: .9rem;
+  font-size: 1rem;
 }
 .waiting{
   height: 100dvh;
@@ -78,7 +78,7 @@ button{
   width: fit-content;
   color: var(--tx-color);
   text-align: center;
-  font-size: .9rem;
+  font-size: 1rem;
   font-weight: 700;
   background-color: rgba(var(--orange-rgb), .25);
 }

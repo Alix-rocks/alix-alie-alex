@@ -16,12 +16,22 @@ C'est la même chose que d'utiliser des rem pour tout et juste changer le body f
 */
 
 
-import { rtdb, getDatabase, ref, set, onValue, onChildAdded, onChildChanged, onChildRemoved } from "/myFirebase.js";
+import { rtdb, getDatabase, ref, set, remove, onValue, onChildAdded, onChildChanged, onChildRemoved } from "/myFirebase.js";
 
 let allSlides = [];
 let freeStep = 0;
 let currentQuestionID = "";
 //let allMiniSlides = null;
+
+const participationNumInput = document.querySelector("#participationNum");
+let participationNum = localStorage.getItem("workshopParticipationNum") ? localStorage.workshopParticipationNum : 0;
+participationNumInput.value = participationNum;
+participationNumInput.addEventListener("change", (e) => {
+  participationNum = Number(e.target.value); // if empty, returns 0
+  localStorage.setItem("workshopParticipationNum", participationNum);
+  console.log(participationNum);
+});
+
 const emojiRegex = /\p{Emoji}/gu; // 'g' for global, 'u' for Unicode mode
 const diapoMain = document.querySelector("#diapoMain");
 let screenHeight;
@@ -426,15 +436,24 @@ function addingStuff(){
 function clickClass(thisOne){
   const newClass = thisOne.dataset.clickclass;
   const thisUUID = thisOne.dataset.uuid;
-  thisOne.classList.add(newClass, "clickClassed");
-  let infoToSend = {
-    action: "clickClass",
-    data: {
-      class: newClass,
-      uuid: thisUUID
-    }
+  if(newClass === "badAnswer"){
+    const userID = thisOne.dataset.user;
+    remove(ref(rtdb, `workshop/participation/answer/${currentQuestionID}/${userID}`));
+  } else{
+    if(thisOne.classList.contains("clickClassed")){
+      thisOne.classList.remove(newClass, "clickClassed");
+    } else{
+      thisOne.classList.add(newClass, "clickClassed");
+    };
+    let infoToSend = {
+      action: "clickClass",
+      data: {
+        class: newClass,
+        uuid: thisUUID
+      }
+    };
+    sendActionData(infoToSend);
   };
-  sendActionData(infoToSend);
 };
 window.clickClass = clickClass;
 
@@ -546,7 +565,7 @@ function activateAnswersListeners(){
     if(el){ // if so, then make sure the innerText === answer.answer
       el.innerText = answer.answer;
     } else{ // if not, add it
-      diapoMain.insertAdjacentHTML("beforeend", `<p data-user="${answer.userID}" class="shown">${answer.answer}</p>`);
+      diapoMain.insertAdjacentHTML("beforeend", `<p data-user="${answer.userID}" data-clickclass="badAnswer" onclick="clickClass(this)" class="shown">${answer.answer}</p>`);
     };
   });
 
@@ -558,7 +577,7 @@ function activateAnswersListeners(){
     if(el){ // if so, then update the innerText with answer.answer
       el.innerText = answer.answer;
     } else{ // if not, add it
-      diapoMain.insertAdjacentHTML("beforeend", `<p data-user="${answer.userID}" class="shown">${answer.answer}</p>`);
+      diapoMain.insertAdjacentHTML("beforeend", `<p data-user="${answer.userID}" data-clickclass="badAnswer" onclick="clickClass(this)" class="shown">${answer.answer}</p>`);
     };
   });
 

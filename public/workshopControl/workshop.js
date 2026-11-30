@@ -19,38 +19,30 @@ let shuffledTilts = [];
 const colors = ["softBlue", "teal", "purple"];
 let shuffledColors = [];
 
-(() => {
+updateViewportVars();
+function updateViewportVars() {
+  // const winnerHeight = window.innerHeight;
+  // const winnerWidth = window.innerWidth;
   screenHeight = window.innerHeight - 16;
   screenWidth = window.innerWidth - 16;
   if(screenWidth > screenHeight){ //if true => landscape mode (16:9)
     landscapeMode = true;
-    screenWidth = screenHeight * 16 / 9;
-  } else if(screenHeight > screenWidth){ // portrait mode (20:9) //shouldn't we keep the same ratio instead?
+    let newWidth = screenHeight * 16 / 9;
+    screenWidth = newWidth > screenWidth ? screenWidth : newWidth;
+  } else if(screenHeight > screenWidth){ // portrait mode (20:9)
     landscapeMode = false;
-    screenHeight = screenWidth * 20 / 9;
+    let newHeight = screenWidth * 20 / 9;
+    screenHeight = newHeight > screenHeight ? screenHeight : newHeight;
   };
-  rootFontSize = screenHeight / 32; // not sure that's the way... why not a règle de trois?
+  rootFontSize = screenHeight / 23.5; // not sure that's the way... why not a règle de trois? ... 23.5 donne 36px sur un écran 848px
     document.documentElement.style.setProperty('--vh', `${screenHeight}px`);
     document.documentElement.style.setProperty('--vw', `${screenWidth}px`);
     document.documentElement.style.setProperty('--fs', `${rootFontSize}px`);
-})();
+  //document.querySelector("#newDim").innerHTML = `vh: ${screenHeight}px<br>vw: ${screenWidth}px<br>fs: ${rootFontSize}px`;
+};
 
-function updateViewportVars() {
-  screenHeight = window.innerHeight - 16;
-  screenWidth = window.innerWidth - 16;
-  if(screenWidth > screenHeight){ //if true => landscape mode (16:9)
-    landscapeMode = true;
-    screenWidth = screenHeight * 16 / 9;
-  } else if(screenHeight > screenWidth){ // portrait mode (20:9)
-    landscapeMode = false;
-    screenHeight = screenWidth * 20 / 9;
-  };
-  document.documentElement.style.setProperty('--vh', `${screenHeight}px`);
-  document.documentElement.style.setProperty('--vw', `${screenWidth}px`);
-}
-
-// window.addEventListener('resize', updateViewportVars);
-// window.addEventListener('orientationchange', updateViewportVars);
+window.addEventListener('resize', updateViewportVars);
+window.addEventListener('orientationchange', updateViewportVars);
 
 function handleCommand(action, data){
   switch(action){
@@ -634,7 +626,13 @@ function addingStuff(data){
 };
 
 function clickClass(data){
-  sectionShowed.querySelector(`[data-uuid="${data.uuid}"]`).classList.add(data.class);
+  const el = sectionShowed.querySelector(`[data-uuid="${data.uuid}"]`);
+  if(!el) return
+  if(el.classList.contains(data.class)){
+    el.classList.remove(data.class);
+  } else{
+    el.classList.add(data.class);
+  };
 };
 
 

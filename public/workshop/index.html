@@ -36,7 +36,7 @@
   <style>body{visibility:hidden}</style>
 
   <!-- 2. Critical viewport JS -->
-  <script>
+  <!-- <script>
     (() => {
       let screenHeight = window.innerHeight - 16;
       let screenWidth = window.innerWidth - 16;
@@ -47,10 +47,13 @@
         // landscapeMode = false;
         screenHeight = screenWidth * 20 / 9;
       };
-      document.documentElement.style.setProperty('--vh', `${screenHeight}px`);
-      document.documentElement.style.setProperty('--vw', `${screenWidth}px`);
+      let rootFontSize = screenHeight / 23.5; // not sure that's the way... why not a règle de trois?
+        document.documentElement.style.setProperty('--vh', `${screenHeight}px`);
+        document.documentElement.style.setProperty('--vw', `${screenWidth}px`);
+        document.documentElement.style.setProperty('--fs', `${rootFontSize}px`);
+      //document.querySelector("#newDim").innerHTML = `vh: ${screenHeight}px<br>vw: ${screenWidth}px<br>fs: ${rootFontSize}px`;
     })();
-  </script>
+  </script> -->
 
   <!-- CSS -->
   <!-- <link rel="stylesheet" href="workshopControl.css"> SEE SCRIPT AT THE BOTTOM -->
@@ -82,11 +85,11 @@
       <div>
         <h2>Question</h2>
         <h1>Comment je me sens quand je dis oui, alors que j'aurais voulu dire non&#8239;?</h1>
-        <p>(un emoji ou un mot)</p>
       </div>
       <hr>
       <div>
         <h2>Réponse</h2>
+        <p style="color: #dd9190;">Illustre l'émotion principale ressentie avec un seul emoji ou un seul mot.</p>
         <form class="answeringForm" action="submit">
           <input type="text" name="answerInput">
           <button type="submit" class="orange">Envoi</button>
@@ -95,7 +98,7 @@
       </div>
     </template>
     <div class="questionDiv">
-      <img src="/@Pictures/qrcode_alix.rocks-workshopParticipation.png" alt="">
+      <img src="/@Pictures/qrcode_alix.rocks-workshopParticipation.png" alt="" data-clickclass="bigQR" onclick="clickClass(this)">
       <h2 class="already">Comment je me sens quand je dis oui, alors que j'aurais voulu dire non&#8239;?</h2>
     </div>
     
@@ -302,15 +305,15 @@
   <section data-slide="" data-titre="*RÉELS" data-type="💬" class="acrostiche numberedStepped stepped noted">
     <template class="notes">
     </template>
-    <h1 class="invisible" data-step="1" style="text-align: left; font-size: 2.5rem;">Sans OUI</h1>
-    <div class="invisible" data-step="1" style="width: fit-content; margin: auto;">
-      <h3><span class="firstLetter" style="font-size: 4rem; line-height: 1em;">R</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">éversible</span></h3>
-      <h3><span class="firstLetter" style="font-size: 4rem; line-height: 1em;">É</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">clairé</span></h3>
-      <h3><span class="firstLetter" style="font-size: 4rem; line-height: 1em;">E</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">nthousiaste</span></h3>
-      <h3><span class="firstLetter" style="font-size: 4rem; line-height: 1em;">L</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">ibre</span></h3>
-      <h3><span class="firstLetter" style="font-size: 4rem; line-height: 1em;">S</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">pécifique</span></h3>
+    <h1 class="invisible" data-step="1" style="text-align: left; font-size: 2rem; margin-bottom: .5rem;">Sans OUI</h1>
+    <div style="width: fit-content; margin: auto;">
+      <h3><span class="firstLetter invisible" data-step="1" style="font-size: 3.2rem; line-height: 1em;">R</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">éversible</span></h3>
+      <h3><span class="firstLetter invisible" data-step="1" style="font-size: 3.2rem; line-height: 1em;">É</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">clairé</span></h3>
+      <h3><span class="firstLetter invisible" data-step="1" style="font-size: 3.2rem; line-height: 1em;">E</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">nthousiaste</span></h3>
+      <h3><span class="firstLetter invisible" data-step="1" style="font-size: 3.2rem; line-height: 1em;">L</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">ibre</span></h3>
+      <h3><span class="firstLetter invisible" data-step="1" style="font-size: 3.2rem; line-height: 1em;">S</span><span data-clickclass="firstLetter" onclick="clickClass(this)" class="invisible" data-step="2">pécifique</span></h3>
     </div>
-    <h1 class="invisible" data-step="1" style="text-align: right; font-size: 2.5rem;">c'est NON&#8239;!</h1>
+    <h1 class="invisible" data-step="1" style="text-align: right; font-size: 2.2rem; margin-top: .5rem;">c'est NON&#8239;!</h1>
   </section>
 
 <!-- éclairé -->

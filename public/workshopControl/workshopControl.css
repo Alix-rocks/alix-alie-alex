@@ -390,6 +390,10 @@ img.already{
 .clickClassed{
   text-shadow: -0.5px -0.5px 0 #fff, 0 -0.5px 0 #fff, 0.5px -0.5px 0 #fff, 0.5px 0 0 #fff, 0.5px 0.5px 0 #fff, 0 0.5px 0 #fff, -0.5px 0.5px 0 #fff, -0.5px 0 0 #fff;
 }
+img.clickClassed{
+  outline: 2px dashed #fff;
+  outline-offset: 1px;
+}
 
 .displayNone{
   display: none!important;

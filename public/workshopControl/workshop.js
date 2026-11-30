@@ -4,6 +4,7 @@ let landscapeMode;
 let screenHeight;
 let screenWidth;
 let rootFontSize;
+let participationNum;
 const emojiRegex = /\p{Emoji}/gu; // 'g' for global, 'u' for Unicode mode
 let sectionShowed = null;
 let allSteps = [];
@@ -180,6 +181,7 @@ function displaySection(sectionToShow){
     getQuestionID();
     activateAnswersListeners();
     question = getQuestion();
+    createAnswerGrid();
   };
 
   //freeStyle
@@ -336,6 +338,12 @@ function getQuestionID(){
   currentQuestionID = clone.content.querySelector("form.answeringForm").dataset.uuid;
 };
 function activateAnswersListeners(){
+  onValue(ref(rtdb, "workshop/participation/number"), (snapshot) => {
+    const data = snapshot.val();
+    if (!data) return;
+    participationNum = data;
+  });
+
   onChildAdded(ref(rtdb, `workshop/participation/answer/${currentQuestionID}`), (snap) => {
     const answer = { user: snap.key, ...snap.val() };
     // if (answer.timestamp < questionSentAt) {
@@ -380,6 +388,30 @@ function getQuestion(){
   const template = sectionShowed.querySelector("template.question");
   const clone = template.cloneNode(true);
   return clone.innerHTML;
+};
+
+function createAnswerGrid() {
+  let sqrt = Math.sqrt(participationNum);
+  let rowNum;
+  let colNum;
+  if (Number.isInteger(sqrt)) {
+    // No decimals
+    rowNum = colNum = sqrt;
+  } else {
+    // Has decimals
+    rowNum = Math.floor(sqrt);
+    colNum = Math.ceil(sqrt);
+  };
+  let cellNum = rowNum * colNum;
+  let cellAll = [];
+  for (let r = 1; r < (rowNum + 1); r++) {
+    for(let c = 1; c < (colNum + 1); c++){
+      cellAll.push(`<div id="cellR${r}C${c}" style="grid-row: ${r}; grid-column: ${c};"></div>`)
+    };
+  };
+  let cellAllJoined = cellAll.join("");
+  let gridContainer = `<div style="display: grid; grid-template-rows: repeat(${rowNum}, 1fr); grid-template-columns: repeat(${colNum}, 1fr);">${cellAllJoined}</div>`;
+  
 };
 
 // function makeThisAppear(data){

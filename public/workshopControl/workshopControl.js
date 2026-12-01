@@ -261,6 +261,11 @@ function handleFeedback(need, info){
 //     type: sectionShowed.dataset.type
 //   };
 
+function eraseAllAnswers(){
+  set(ref(rtdb, "workshop/participation/answer"), null);
+};
+window.eraseAllAnswers = eraseAllAnswers;
+
 function eraseParticipation(){
   set(ref(rtdb, "workshop/participation/question"), null); 
   set(ref(rtdb, "workshop/participation/answer"), null); 
@@ -367,6 +372,7 @@ function shrinkIt(){
   document.querySelector("#pages").classList.remove("stretched");
   document.querySelector("#shrink").classList.add("displayNone");
   document.querySelector("#stretch").classList.remove("displayNone");
+  centerActiveMiniSlide();
 };
 window.shrinkIt = shrinkIt;
 

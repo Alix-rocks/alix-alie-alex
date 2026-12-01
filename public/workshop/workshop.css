@@ -3,6 +3,7 @@
   --tx-color: #e5e5e5;
   --orange: #ff8704;
   --red: #d43c3b;
+  --red-light: #dd9190;
   --green-dark: rgb(15, 74, 0);
   --green-medium: rgb(23, 113, 0);
   --green-light: rgb(30, 150, 0);
@@ -102,6 +103,18 @@ p.strong{
   font-size: 1.2rem;
   color: var(--red);
 }
+.citation{
+  text-align: center; 
+  margin-bottom: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--red-light);
+}
+.citation span{
+  font-weight: 900;
+  color: var(--red);
+}
 .slashedTitle{
   position: relative;
   width: fit-content;
@@ -196,8 +209,8 @@ p.strong{
 }
 .CLstackBox{
   margin-top: 0; 
-  height: var(--vh); 
-  width: var(--vh); 
+  height: calc(var(--vh) - 1rem); 
+  width: calc(var(--vh) - 1rem); 
 }
 .stackPicture{
   height: 100%;
@@ -225,25 +238,27 @@ p.strong{
   color: #ff2a2a;
   font-weight: 700;
   position: absolute;
-  bottom: 1%;
-  left: 27%;
+  bottom: 0;
+  left: 25%;
   z-index: 10;
+  font-size: .9rem;
 }
 .RCspanC{
   color: #77b5fe;
   font-weight: 700;
   position: absolute;
-  bottom: 1%;
+  bottom: 0;
   right: 48%;
   z-index: 10;
+  font-size: .9rem;
 }
 .CLspanC{
   color: #0066ff;
   font-weight: 700;
   font-size: 1.3rem;
   position: absolute;
-  bottom: -1.5rem;
-  left: 5rem;
+  bottom: -.2rem;
+  left: 2em;
   z-index: 4;
 }
 .CLspanL{
@@ -251,8 +266,8 @@ p.strong{
   font-weight: 700;
   font-size: 1.3rem;
   position: absolute;
-  bottom: -1.5rem;
-  right: 5rem;
+  bottom: -.2rem;
+  right: 2em;
   z-index: 4;
 }
 .OUInonDiv{
@@ -288,7 +303,7 @@ p.strong{
   /* width: 95%; */
   text-align: center;
   gap: 50px;
-  font-size: 9rem;
+  font-size: 4rem;
   font-weight: 900;
 }
 .nonOui1{
@@ -323,6 +338,7 @@ p.strong{
 .questionDiv h2{
   font-size: 1.5rem;
   text-align: left;
+  margin: 0;
 }
 p.answer{
   font-style: normal;
@@ -351,6 +367,8 @@ p.exercice{
   font-size: 2rem;
   margin-bottom: 5vh;
   color: var(--orange);
+  line-height: 1.3em;
+  text-align: left;
 }
 .exercice > h2, .acrostiche > h2{
   font-family: 'imprima', sans-serif;
@@ -361,7 +379,7 @@ p.exercice{
   text-align: center;
 }
 .acrostiche > h2{
-  font-size: 6rem;
+  font-size: 5.5rem;
   margin: .5em auto;
   color: var(--red);
 }
@@ -628,47 +646,47 @@ span.unveilled{
   color: var(--red);
   line-height: .4em;
 }
-.nosifer-3em{
+.nosifer-2rem{
   font-family: 'Nosifer';
   line-height: 1.2em;
   text-align: center;
   font-weight: 500;
-  font-size: 2.8rem;
+  font-size: 2rem;
 }
-.nosifer-4em{
+.nosifer-25rem{
   font-family: 'Nosifer';
   line-height: 2em;
   text-align: center;
   font-weight: 500;
-  font-size: 4rem;
+  font-size: 2.5rem;
 }
 .nonPhrase{
   font-family: 'Mr Dafoe', sans-serif;
   font-size: 7rem;
   font-weight: 500;
   color: var(--orange);
-  margin-top: 0;
+  margin: 0;
 }
 .excuseDiv{
-  font-size: 4rem; 
+  font-size: 3rem; 
   font-weight: 900; 
   position: relative; 
   margin-top: 5rem;
 }
 .excuseBan{
   position: absolute; 
-  top: -7rem; 
-  font-size: 20rem; 
-  line-height: 1em; 
-  left: -3.2rem; 
+  top: -4.5rem;
+  font-size: 14rem;
+  line-height: 1em;
+  left: -2.2rem;
   color: var(--red);
 }
 .excuse1{
   position: absolute;
-  top: -300px;
+  top: -200px;
   left: -450px;
   width: 320px;
-  font-size: 2.33rem;
+  font-size: 1rem;
   text-align: center;
   line-height: 1em;
   border: solid var(--orange);
@@ -677,10 +695,10 @@ span.unveilled{
 }
 .excuse2{
   position: absolute;
-  top: -250px;
+  top: -200px;
   right: -450px;
   width: 320px;
-  font-size: 2.33rem;
+  font-size: 1rem;
   text-align: center;
   line-height: 1em;
   border: solid var(--orange);
@@ -688,28 +706,28 @@ span.unveilled{
   padding: 20px;
 }
 .aimeNonDiv{
-  font-size: 6rem; 
+  font-size: 5rem; 
   font-weight: 900; 
   position: relative; 
-  margin-top: 2rem;
+  margin-top: 1rem;
 }
 .aimeNonNon{
-  height: 10rem; 
+  /* height: 10rem;  */
   display: block;
 }
 .aimeNonCoeur{
   position: absolute; 
-  top: -5rem; 
-  font-size: 20rem; 
-  line-height: 1em; 
-  left: -3.2rem; 
+  top: -4rem;
+  font-size: 17rem;
+  line-height: 1em;
+  left: -3.1rem; 
   color: var(--red);
 }
 .aimeStopDiv{
   font-size: 6rem; 
   font-weight: 900; 
   position: relative; 
-  margin-top: 2rem;
+  margin-top: 5rem;
 }
 .aimeStopStop{
   height: 10rem; 
@@ -733,22 +751,22 @@ span.unveilled{
   position: relative;
 }
 .sloganImg{
-  height: calc(var(--vh) * 0.45);
+  height: calc(var(--vh) * 0.40);
   width: auto;
   transform: rotate(-15deg);
 }
 .sloganTopLeft{
   position: absolute; 
-  top: 35px; 
-  left: 35px;
+  top: 2rem; 
+  left: 2rem;
 }
 .sloganBottomRight{
   position: absolute; 
-  bottom: 35px; 
-  right: 35px;
+  bottom: 2rem; 
+  right: 2rem;
 }
 .sloganImgSmaller {
-  /* margin-top: 50px; */
+  margin-top: 2rem;
   height: calc(var(--vh) * 0.35);
   width: auto;
   transform: rotate(-15deg);
@@ -766,7 +784,6 @@ h1.baiser{
   position: fixed;
   bottom: 12px;
   right: 12px;
-  width: 50px;
   height: 50px;
   display: flex;
 }

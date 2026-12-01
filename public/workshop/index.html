@@ -92,14 +92,14 @@
     </template>
     <div class="slashedTitle invisible" style="position: relative; width: fit-content;" data-step="1">
       <h2 class="underSlash">Non, c'est non&#8239;!</h2>
-      <span class="slash invisible" style="border: solid 5px; border-radius: 0 50% 50% 0; display: block; transform: rotate(350deg); top: 45%; position: absolute; width: 100%;" data-step="2"></span>
+      <span class="slash invisible" style="border-style: solid; border-width: 5px; border-radius: 0 50% 50% 0; display: block; transform: rotate(350deg); top: 45%; position: absolute; width: 100%;" data-step="2"></span>
     </div>
     <div class="slashedTitle invisible" style="position: relative; width: fit-content;" data-step="3">
       <h2 class="underSlash">Sans oui, c'est non&#8239;!</h2>
-      <span class="slash invisible" style="border: solid 5px; border-radius: 0 50% 50% 0; display: block; transform: rotate(350deg); top: 45%; position: absolute; width: 100%;" data-step=""></span>
+      <span class="slash invisible" style="border-style: solid; border-width: 5px; border-radius: 0 50% 50% 0; display: block; transform: rotate(350deg); top: 45%; position: absolute; width: 100%;" data-step=""></span>
     </div>
     <div class="slashedTitle invisible" data-step="3">
-      <h2 class="underSlash">Sans oui R.É.E.L.S., c'est non&#8239;!</h2>
+      <h2 class="underSlash">Sans oui R.É.E.L.S.,<br>c'est non&#8239;!</h2>
     </div>
   </section>
 <!-- faker -->
@@ -110,7 +110,7 @@
       <img src="/@Pictures/Perso_DEEP_signed_nb.png" alt="" style="margin: auto;">
       <div class="slashedTitle invisible" style="position: relative; width: fit-content;" data-step="">
       <h2 class="underSlash" style="margin: .5em; font-size: 4em;">NON</h2>
-      <span class="slash invisible" style="border: solid 5px; border-radius: 0 50% 50% 0; display: block; transform: rotate(350deg); top: 45%; position: absolute; width: 100%;" data-step=""></span>
+      <span class="slash invisible" style="border-style: solid; border-width: 5px; border-radius: 0 50% 50% 0; display: block; transform: rotate(350deg); top: 45%; position: absolute; width: 100%;" data-step=""></span>
       <h3 class="aboveSlash invisible" style="position: absolute; top: -25%; right: 20%;font-size: 4em; margin: 0;" data-step="">oui</h3>
     </div>
     </div>
@@ -137,12 +137,13 @@
     <template class="notes">
       <h2>Si on peut pas dire NON,<br>on devrait pas dire OUI</h2>
     </template>
-    <p class="already">Si tu peux pas dire NON<br><strong>dans</strong> une situation</p>
-    <p class="invisible" data-step="">dis NON<br><strong>À</strong> la situation.</p>
+    <p class="already citation">Si tu peux pas dire NON<br><span>dans</span> une situation</p>
+    <p class="invisible citation" data-step="">dis NON<br><span>À</span> la situation.</p>
   </section>
 <!-- question JFake -->
   <section data-slide="" data-titre="Question JFake" data-type="❓" class="topStuff centerStuff noted questioning">
     <template class="notes">
+      <button onclick="eraseAllAnswers()"><i class="typcn typcn-trash"></i></button>
     </template>
     <template class="question">
       <div>
@@ -168,6 +169,7 @@
 <!-- question LôtFake -->
   <section data-slide="" data-titre="Question LôtFake" data-type="❓" class="topStuff centerStuff noted questioning">
     <template class="notes">
+      <button onclick="eraseAllAnswers()"><i class="typcn typcn-trash"></i></button>
     </template>
     <template class="question">
       <div>
@@ -196,7 +198,7 @@
     </template>
     <div style="text-align: center; display: flex; flex-flow: column nowrap; justify-content: space-evenly">
       <p class="strong invisible" data-step="1">Sans consentement</p>
-      <p class="strong invisible" data-step="2">tout l'monde s'sent comme d'la marde!</p>
+      <p class="strong invisible" data-step="2">tout l'monde s'sent comme d'la marde&#8239;!</p>
       <img class="invisible" data-step="2" src="/@Pictures/sadPoop_nb.png" alt="" style="margin: auto; height: 32vh; width: auto;">
     </div>
   </section>
@@ -207,7 +209,7 @@
       <p>Parce que quand le NON est trop difficile, risqué ou compliqué, le oui devient plus facile</p>
       <p>C'est tellement difficile de dire NON, qu'on préfère s'faire violer.</p>
     </template>
-    <h1 class="nosifer-3em already" style="margin-block: .2em 10vh; width: max-content;">Pourquoi on dit OUI<br>quand même?!</h1>
+    <h1 class="nosifer-2rem already" style="margin-block: .2em 10vh; width: max-content;">Pourquoi on dit OUI<br>quand même?!</h1>
   </section>
 <!-- pourquoi -->
   <section data-slide="" data-titre="Pourquoi" data-type="📝" class="topStuff centerStuff stepped noted">
@@ -216,7 +218,7 @@
       <p>Parce que quand le NON est trop difficile, risqué ou compliqué, le oui devient plus facile</p>
       <p>C'est tellement difficile de dire NON, qu'on préfère s'faire violer.</p>
     </template>
-    <h1 class="nosifer-3em already" style="margin-block: .2em 10vh; width: max-content;">Pourquoi on dit OUI<br>quand même?!</h1>
+    <h1 class="nosifer-2rem already" style="margin-block: .2em 10vh; width: max-content;">Pourquoi on dit OUI<br>quand même?!</h1>
      <div class="invisible OUInonDiv" data-step="">
       <div class="OUInon1">OUI</div>
       <span class="OUInon2">></span>
@@ -243,7 +245,7 @@
       <p>Peur de faire du mal à l’autre</p>
       <p>Plus simple et facile</p>
     </template>
-    <h1 class="nosifer-3em already" style="margin-block: .2em 0; width: max-content;">Pourquoi on dit OUI<br>quand même?!</h1>
+    <h1 class="nosifer-2rem already" style="margin-block: .2em 0; width: max-content;">Pressions</h1>
     <!-- <h2>Trop de pressions...</h2> -->
     <div class="invisible stackBox RCstackBox" data-step="1">
       <img class="invisible stackPicture stack4" data-step="5" src="/@Pictures/Red&Blue_step4.png" alt="RC4">
@@ -256,7 +258,7 @@
     </div>
   </section>
 <!-- comment -->
-  <section data-slide="" data-titre="*Comment" data-type="📝" class="topStuff centerStuff stepped noted">
+  <section data-slide="" data-titre="*Comment" data-type="📝" class="middleStuff centerStuff stepped noted">
     <template class="notes">
       <h2>Il faut que le NON soit plus ou aussi facile que le OUI</h2>
       <p>Plus le NON est facile, plus, si la personne a besoin de dire NON, plus on a chance que la personne réussisse à dire NON!</p>
@@ -276,7 +278,7 @@
       <p>Oui vs non => fake</p>
       <p>accepter non vs désirer oui => manipulation</p>
     </template>
-    <h1 class="invisible nosifer-4em" data-step="">Les subconscients<br>se parlent!</h1>
+    <h1 class="invisible nosifer-25rem" data-step="">Les subconscients<br>se&nbsp;&nbsp;parlent&#8239;!</h1>
   </section>
 <!-- aimerNon -->
   <section data-slide="" data-titre="*AimerNON" data-type="📝" class="middleStuff centerStuff stepped noted">
@@ -297,7 +299,7 @@
       </div>
   </section>
 <!-- Non. -->
-  <section data-slide="" data-titre="Non." data-type="📝" class="middleStuff centerStuff numberedStepped stepped noted">
+  <section data-slide="" data-titre="Non." data-type="📝" class="topStuff centerStuff numberedStepped stepped noted">
     <template class="notes">
       <p>Non est une phrase complète</p>
       <p>Excuse-toi pas; tu rends service à tout le monde</p>
@@ -317,7 +319,7 @@
   <section data-slide="" data-titre="*ACRO Libre" data-type="💬" class="acrostiche stepped noted">
     <template class="notes">
     </template>
-    <h1 class="invisible" data-step="">Plus le NON est facile, plus le OUI est...</h1>
+    <h1 class="invisible" data-step="">Plus le NON est facile,<br>plus le OUI est...</h1>
     <h2 class="invisible" data-step="">Libre</h2>
   </section>
 
@@ -348,7 +350,7 @@
       <p>Au moins tu l'sais que tu l'sais pas</p>
       <p>Prends au moins conscience de ce que tu ignore et prépare-toi en conséquence.</p>
     </template>
-    <h1 class="invisible" data-step="">Plus on comprend les détails, plus le OUI est...</h1>
+    <h1 class="invisible" data-step="">Plus on comprend les détails,<br>plus le OUI est...</h1>
     <h2 class="invisible" data-step="">Éclairé</h2>
   </section>
 
@@ -376,7 +378,7 @@
       <p>Sentir le désire!</p>
       <p>Si la personne est trop neutre</p>
     </template>
-    <h1 class="invisible" data-step="">Plus on en a envie, plus le OUI est...</h1>
+    <h1 class="invisible" data-step="">Plus on en a envie,<br>plus le OUI est...</h1>
     <h2 class="invisible" data-step="">Enthousiaste</h2>
   </section>
 
@@ -391,12 +393,12 @@
       <p>Tu veux pas qu'ça soit juste correct, tu veux qu'ça soit GÉNIAL!</p>
       <P>Justement, parlant d'enthousiasme</P>
     </template>
-    <h1 class="invisible" data-step="">Plus on comprend où ça finit, plus le OUI est...</h1>
+    <h1 class="invisible" data-step="">Plus on comprend où ça finit,<br>plus le OUI est...</h1>
     <h2 class="invisible" data-step="">Spécifique</h2>
   </section>
   <!-- baiser -->
   <section data-slide="" data-titre="*Baiser" data-type="📝" class="middleStuff centerStuff stepped">
-    <h1 class="invisible baiser" data-step="">« Un oui pour un baiser,<br/>c'est pas nécessairement<br/>un oui pour baiser! »</h1>
+    <h1 class="invisible citation" data-step="">« Un oui pour un baiser,<br/>c'est pas nécessairement<br/>un oui pour baiser&#8239;! »</h1>
   </section>
 
 <!-- réversible -->
@@ -408,11 +410,11 @@
       <p>Merci au lieu de s'excuser</p>
       <p>levez main stop vs viol => AimerStop</p>
     </template>
-    <h1 class="invisible" data-step="">Plus le STOP est facile, plus le OUI est...</h1>
+    <h1 class="invisible" data-step="">Plus le STOP est facile,<br>plus le OUI est...</h1>
     <h2 class="invisible" data-step="">Réversible</h2>
   </section>
 <!-- aimerSTOP -->
-  <section data-slide="" data-titre="AimerStop" data-type="📝" class="middleStuff centerStuff">
+  <section data-slide="" data-titre="AimerStop" data-type="📝" class="topStuff centerStuff">
     <template class="notes">
     </template>
       <div class="aimeStopDiv">
@@ -437,7 +439,7 @@
       <img class="sloganImgSmaller" src="/@Pictures/slogan_REELS_orangeOnBlack.png" alt="">
     </div>
     <div>
-      <img class="invisible" data-step="" src="/@Pictures/Cartes_Light&Dark_RÉELS&FIRES_demo.png" alt="" height="400px">
+      <img class="invisible" data-step="" src="/@Pictures/Cartes_Light&Dark_RÉELS&FIRES_demo.png" alt="" height="400px" style="margin-bottom: 2rem;">
     </div>
   </section>
 
@@ -457,12 +459,12 @@
     </div>
   </section>
 
-  <section data-slide="" data-titre="CarteNON" data-type="📝" class="topStuff centerStuff stepped">
+  <section data-slide="" data-titre="CarteNON" data-type="📝" class="centerStuff stepped" style="justify-content: space-between;">
     <div class="aimeNonDiv">
-      <span class="aimeNonNon">NON</span>
-      <span class="aimeNonCoeur"><i class="fa-regular fa-heart"></i></span>  
+      <span class="aimeNonNon" style="font-size: 3rem; margin-top: 3rem;">NON</span>
+      <span class="aimeNonCoeur" style="top: .6rem; font-size: 10rem; left: -1.7rem;"><i class="fa-regular fa-heart"></i></span>  
     </div>
-    <div class="invisible" data-step="">
+    <div class="invisible" data-step="" style="margin-bottom: 2rem;">
       <img src="/@Pictures/CarteNON_cell-qrCode_ombre.png" alt="" height="480px">
       <p style="text-align: center; margin-block: -20px 0;">caliact.com/carte-non</p>
     </div>

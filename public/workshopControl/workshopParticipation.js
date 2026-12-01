@@ -48,11 +48,9 @@ function getAnswer(){
   const submitBtn = answeringForm.querySelector('button[type="submit"]');
   const eraseBtn = answeringForm.querySelector('button.buttonEfface');
   eraseBtn.disabled = true;
-  console.log(eraseBtn.matches(':disabled'));
-  console.log(eraseBtn.disabled);
   answeringForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const answer = answeringForm.elements.answerInput.value;
+    const answer = answeringForm.elements.answerInput.value.trim();
     if(answer){
       //now we send these info to workshop so that it'll insert it in the diapo, and, ideally, we also add them in the showing section of 
       let infoToSend = {

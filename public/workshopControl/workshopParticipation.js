@@ -1,4 +1,4 @@
-import { rtdb, getDatabase, ref, get, set, update, onValue } from "/myFirebase.js";
+import { rtdb, getDatabase, ref, get, set, update, onValue, remove } from "/myFirebase.js";
 
 // function handleCommand(action, data){
 //   switch(action){
@@ -45,6 +45,11 @@ function getAnswer(){
   const answeringForm = document.querySelector(".answeringForm");
   if(!answeringForm) return
   const questionID = answeringForm.dataset.uuid;
+  const submitBtn = answeringForm.querySelector('button[type="submit"]');
+  const eraseBtn = answeringForm.querySelector('button.buttonEfface');
+  eraseBtn.disabled = true;
+  console.log(eraseBtn.matches(':disabled'));
+  console.log(eraseBtn.disabled);
   answeringForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const answer = answeringForm.elements.answerInput.value;
@@ -63,17 +68,20 @@ function getAnswer(){
           sendAnswer(infoToSend);
         };
       });
-      
+      eraseBtn.disabled = false;
+      answeringForm.reset();
+      submitBtn.innerText = "Change";
     };
-    answeringForm.reset();
-    answeringForm.querySelector('button[type="submit"]').innerText = "Change";
   });
-  answeringForm.querySelector('button.buttonEfface').addEventListener("click", () => {
+  eraseBtn.addEventListener("click", () => {
     let infoToSend = {
         userID: userID,
         questionID: questionID
       };
     removeAnswer(infoToSend);
+    eraseBtn.disabled = true;
+    answeringForm.reset();
+    submitBtn.innerText = "Envoi";
   });
 };
 
@@ -105,27 +113,19 @@ let questionSentAt = Date.now();
 
 onValue(ref(rtdb, "workshop/participation/question"), (snapshot) => { // ce qui arrive de moi (la question)
   const data = snapshot.val();
-  if (!data) return;
-
-  // if (data.timestamp < pageLoadedAt && data.action !== "refresh") {
-  //   // old command → start fresh
-  //   set(ref(rtdb, "workshop/control"), null);
-  //   set(ref(rtdb, "workshop/participation"), null); //???
-  //   return;
-  // }; //else do "refresh" or wait for the next command
-
-  // handleCommand(data.action, data.data);
-  getQuestion(data.data);
-
-  // set(ref(rtdb, "workshop/control"), null);
-});
-
-onValue(ref(rtdb, "workshop/participation/"), (snapshot) => { // ce qui arrive de moi (la question)
-  const data = snapshot.val();
-  if (data == null){
+  if (!data){
     resetPage();
+  } else{
+    getQuestion(data.data);
   };
 });
+
+// onValue(ref(rtdb, "workshop/participation/"), (snapshot) => { // ce qui arrive de moi (la question)
+//   const data = snapshot.val();
+//   if (data == null){
+//     resetPage();
+//   };
+// });
 
 
 

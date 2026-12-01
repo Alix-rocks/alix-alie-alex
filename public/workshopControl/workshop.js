@@ -5,12 +5,20 @@ let screenHeight;
 let screenWidth;
 let rootFontSize;
 let participationNum;
+onValue(ref(rtdb, "workshop/participation/number"), (snapshot) => {
+  const data = snapshot.val();
+  if (!data) return;
+  participationNum = data;
+});
 const emojiRegex = /\p{Emoji}/gu; // 'g' for global, 'u' for Unicode mode
 let sectionShowed = null;
 let allSteps = [];
 let stepCurrentIndex = 0;
 let stepCurrent = null;
 let currentQuestionID = "";
+let cellsIds = [];
+let cIndex = -1;
+let answerFS;
 let kasesIds = [];
 let xIndex = -1;
 const positions = ["top", "top left", "top right", "bottom", "bottom left", "bottom right", "left", "right", "center", "center", "center", "center"];
@@ -151,6 +159,9 @@ function displaySection(sectionToShow){
   allSteps = [];
   stepCurrentIndex = -1;
   stepCurrent = null;
+  cellsIds = [];
+  cIndex = -1;
+  answerFS = rootFontSize;
   kasesIds = [];
   xIndex = -1;
   shuffledPositions = [];
@@ -179,9 +190,9 @@ function displaySection(sectionToShow){
   currentQuestionID = "";
   if(sectionShowed.classList.contains("questioning")){
     getQuestionID();
-    activateAnswersListeners();
     question = getQuestion();
     createAnswerGrid();
+    activateAnswersListeners();
   };
 
   //freeStyle
@@ -338,11 +349,6 @@ function getQuestionID(){
   currentQuestionID = clone.content.querySelector("form.answeringForm").dataset.uuid;
 };
 function activateAnswersListeners(){
-  onValue(ref(rtdb, "workshop/participation/number"), (snapshot) => {
-    const data = snapshot.val();
-    if (!data) return;
-    participationNum = data;
-  });
 
   onChildAdded(ref(rtdb, `workshop/participation/answer/${currentQuestionID}`), (snap) => {
     const answer = { user: snap.key, ...snap.val() };
@@ -356,8 +362,9 @@ function activateAnswersListeners(){
     const el = sectionShowed.querySelector(`[data-user="${answer.userID}"]`);
     if(el){ // if so, then make sure the innerText === answer.answer
       el.innerText = answer.answer;
+      el.style.fontSize = `${answer.answer.match(emojiRegex) ? answerFS : 1}rem`;
     } else{ // if not, add it
-      sectionShowed.insertAdjacentHTML("beforeend", `<p data-user="${answer.userID}" class="answer shown">${answer.answer}</p>`);
+      addAnswer(answer.userID, answer.answer);
     };
   });
 
@@ -368,8 +375,9 @@ function activateAnswersListeners(){
     const el = sectionShowed.querySelector(`[data-user="${answer.userID}"]`);
     if(el){ // if so, then update the innerText with answer.answer
       el.innerText = answer.answer;
+      el.style.fontSize = `${answer.answer.match(emojiRegex) ? answerFS : 1}rem`;
     } else{ // if not, add it
-      sectionShowed.insertAdjacentHTML("beforeend", `<p data-user="${answer.userID}" class="answer shown">${answer.answer}</p>`);
+      addAnswer(answer.userID, answer.answer);
     };
   });
 
@@ -391,6 +399,9 @@ function getQuestion(){
 };
 
 function createAnswerGrid() {
+  cellsIds = [];
+  cIndex = -1;
+  answerFS = rootFontSize;
   let sqrt = Math.sqrt(participationNum);
   let rowNum;
   let colNum;
@@ -406,12 +417,26 @@ function createAnswerGrid() {
   let cellAll = [];
   for (let r = 1; r < (rowNum + 1); r++) {
     for(let c = 1; c < (colNum + 1); c++){
-      cellAll.push(`<div id="cellR${r}C${c}" style="grid-row: ${r}; grid-column: ${c};"></div>`)
+      cellAll.push(`<div id="cellR${r}C${c}" style="grid-row: ${r}; grid-column: ${c};"></div>`);
+      cellsIds.push(`cellR${r}C${c}`);
     };
   };
+  cellsIds = shuffleArray(cellsIds);
   let cellAllJoined = cellAll.join("");
-  let gridContainer = `<div style="display: grid; grid-template-rows: repeat(${rowNum}, 1fr); grid-template-columns: repeat(${colNum}, 1fr);">${cellAllJoined}</div>`;
-  
+  let gridContainer = `<div id="answersContainer" style="display: grid; grid-template-rows: repeat(${rowNum}, 1fr); grid-template-columns: repeat(${colNum}, 1fr); width: 100%; height: 100%;">${cellAllJoined}</div>`;
+  sectionShowed.insertAdjacentHTML("beforeend", gridContainer);
+  const cellTest = sectionShowed.querySelector("#cellR1C1");
+  const cellTestHeight = Number(window.getComputedStyle(cellTest).getPropertyValue("height").slice(0, -2));
+  console.log(cellTestHeight);
+  const fullAnswerFS = cellTestHeight * 3 / 4;
+  console.log(fullAnswerFS);
+  answerFS = fullAnswerFS / rootFontSize;
+};
+
+function addAnswer(userID, answer){
+  cIndex++;
+  const cell = sectionShowed.querySelector(`#${cellsIds[cIndex]}`);
+  cell.insertAdjacentHTML("beforeend", `<p data-user="${userID}" class="answer shown" style="font-size: ${answer.match(emojiRegex) ? answerFS : 1}rem">${answer}</p>`);
 };
 
 // function makeThisAppear(data){

@@ -16,19 +16,27 @@ C'est la même chose que d'utiliser des rem pour tout et juste changer le body f
 */
 
 
-import { rtdb, getDatabase, ref, set, remove, onValue, onChildAdded, onChildChanged, onChildRemoved } from "/myFirebase.js";
+import { rtdb, getDatabase, ref, get, set, remove, onValue, onChildAdded, onChildChanged, onChildRemoved } from "/myFirebase.js";
 
 let allSlides = [];
 let freeStep = 0;
 let currentQuestionID = "";
 //let allMiniSlides = null;
 
+let participationNum = 0;
 const participationNumInput = document.querySelector("#participationNum");
-let participationNum = localStorage.getItem("workshopParticipationNum") ? localStorage.workshopParticipationNum : 0;
-participationNumInput.value = participationNum;
+get(ref(rtdb, "workshop/participation/number"))
+.then(snap => {
+  if (!snap.exists()) return;
+  console.log(snap.val());
+  participationNum = snap.val();
+  participationNumInput.value = participationNum;
+});
+
+
 participationNumInput.addEventListener("change", (e) => {
   participationNum = Number(e.target.value); // if empty, returns 0
-  localStorage.setItem("workshopParticipationNum", participationNum);
+  set(ref(rtdb, "workshop/participation/number"), participationNum);
   console.log(participationNum);
 });
 
@@ -194,6 +202,7 @@ function handleFeedback(need, info){
       break;
     case "display":
       currentQuestionID = "";
+      eraseParticipation();
       stepButtonFixing(info.steps); //object
       notesFilling(info.notes);
       diapoMainFilling(info.html);
@@ -217,6 +226,7 @@ function handleFeedback(need, info){
       break;
     case "refresh":
       currentQuestionID = "";
+      eraseParticipation();
       allSlidesCreation(info.slides); //array of objects
       stepButtonFixing(info.steps); //object
       notesFilling(info.notes);
@@ -250,6 +260,12 @@ function handleFeedback(need, info){
 //     titre: sectionShowed.dataset.titre,
 //     type: sectionShowed.dataset.type
 //   };
+
+function eraseParticipation(){
+  set(ref(rtdb, "workshop/participation/question"), null); 
+  set(ref(rtdb, "workshop/participation/answer"), null); 
+  // we keep participation/number!
+};
 
 const notes = document.querySelector("#notes");
 
@@ -634,7 +650,6 @@ function sendAction(action){
 
 set(ref(rtdb, "workshop/control"), null);
 set(ref(rtdb, "workshop/feedback"), null);
-set(ref(rtdb, "workshop/participation"), null); //don't forget to add that whenever you leave a question slide so it doesn't linger there
 
 onValue(ref(rtdb, "workshop/feedback"), (snapshot) => {
   const data = snapshot.val();

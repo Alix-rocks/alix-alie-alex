@@ -326,6 +326,13 @@ p.strong{
 }
 p.answer{
   font-style: normal;
+  line-height: 1;
+  margin: 0;
+}
+#answersContainer > div{
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .exercice{
   color: var(--green-light);

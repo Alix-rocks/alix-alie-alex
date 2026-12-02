@@ -424,19 +424,22 @@ function createAnswerGrid() {
   cellsIds = shuffleArray(cellsIds);
   let cellAllJoined = cellAll.join("");
   let gridContainer = `<div id="answersContainer" style="display: grid; grid-template-rows: repeat(${rowNum}, 1fr); grid-template-columns: repeat(${colNum}, 1fr); width: 100%; height: 100%;">${cellAllJoined}</div>`;
+  let oldgrid = sectionShowed.querySelector("#answersContainer");
+  if(oldgrid){
+    oldgrid.remove();
+  };
   sectionShowed.insertAdjacentHTML("beforeend", gridContainer);
   const cellTest = sectionShowed.querySelector("#cellR1C1");
   const cellTestHeight = Number(window.getComputedStyle(cellTest).getPropertyValue("height").slice(0, -2));
-  console.log(cellTestHeight);
   const fullAnswerFS = cellTestHeight * 3 / 4;
-  console.log(fullAnswerFS);
   answerFS = fullAnswerFS / rootFontSize;
 };
 
 function addAnswer(userID, answer){
   cIndex++;
   const cell = sectionShowed.querySelector(`#${cellsIds[cIndex]}`);
-  cell.insertAdjacentHTML("beforeend", `<p data-user="${userID}" class="answer shown" style="font-size: ${answer.match(emojiRegex) ? answerFS : 1}rem">${answer}</p>`);
+  if(!cell) return
+  cell.innerHTML = `<p data-user="${userID}" class="answer shown" style="font-size: ${answer.match(emojiRegex) ? answerFS : 1}rem">${answer}</p>`;
 };
 
 // function makeThisAppear(data){
@@ -894,6 +897,7 @@ async function letsFitIt(element) {
 function refreshControl(){
   let words = false;
   if(sectionShowed.classList.contains("wordCloud")){
+    wordCloudCreation();
     words = true;
   };
 
@@ -901,6 +905,30 @@ function refreshControl(){
   let phrases = false;
   if(sectionShowed.classList.contains("toBeUnveilled")){
     phrases = true;
+  };
+
+  if(sectionShowed.classList.contains("imaging")){
+    fixImaging();
+  };
+
+  //freeStyle
+  let free = false;
+  if(sectionShowed.classList.contains("addingStuff")){
+    free = true;
+  };
+
+  set(ref(rtdb, "workshop/participation/question"), null);
+  let question = "";
+  currentQuestionID = "";
+  if(sectionShowed.classList.contains("questioning")){
+    getQuestionID();
+    question = getQuestion();
+    createAnswerGrid();
+    activateAnswersListeners();
+  };
+
+  if(sectionShowed.classList.contains("stepped")){
+    stepsCreation();
   };
 
   let stepButtonStates = getStepButtonState(); //object
@@ -917,8 +945,10 @@ function refreshControl(){
   };
 
   let refreshAll = {
+    free: free,
     words: words,
     phrases: phrases,
+    question: question,
     steps: stepButtonStates,
     slides: allSlides,
     current: currentSlide,
